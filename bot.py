@@ -18,6 +18,12 @@ async def run_bot() -> None:
     bot.main_admin_id = int(cfg["admin_id"])
     bot.vps_user_role_id = int(cfg["vps_user_role_id"])
 
+    async def load_extensions():
+        for extension in ("cogs.vps", "cogs.admin", "cogs.health"):
+            await bot.load_extension(extension)
+
+    bot.setup_hook = load_extensions
+
     @bot.event
     async def on_ready():
         log.info("Logged in as %s (%s)", bot.user, bot.user.id)
